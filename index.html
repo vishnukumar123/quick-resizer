@@ -3,837 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo Resizer & Signature Resizer — Increase/Decrease KB (cm/px, Name & Date)</title>
-  <meta name="description" content="Free online photo resizer and signature resizer to increase or decrease photo KB (20KB–50KB, 10KB–30KB). Supports 3.5x4.5 cm, 350x350 px, Name & Date (DOP), JPG/JPEG/PNG/WEBP/PDF/BMP for SSC, RRB Nursing Superintendent, IBPS, SBI, UPSC, NEET, JEE, NDA, CDS, EPFO & State exams." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://quickresizer.github.io/" />
-  <meta property="og:title" content="Quick Resizer — Photo & Signature Resizer (KB, cm/px, Name & Date)" />
-  <meta property="og:description" content="Resize photo to 20KB–50KB, signature 10KB–30KB, add Name & Date on photo, convert formats (JPG/JPEG/PNG/WEBP/PDF/BMP) right in your browser." />
-  <meta property="og:type" content="website" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How to increase or decrease photo KB online for government forms?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Upload your photo, choose a preset (like 20–50 KB) or set custom Min/Max KB limits, and Quick Resizer automatically compresses or adjusts quality and padding in your browser to hit the exact KB range."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use both photo resizer and signature resizer here?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Switch between Photo Resizer, Signature Resizer, and Thumb Impression modes anytime with built-in signature contrast enhancement and custom px/cm/mm/in dimensions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to add name and date on photo for SSC / RRB exam?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Enable the Name & Date on Photo toggle, enter your date (DOP) and optional name, and download the resized image with a clean white strip at the bottom."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to resize photo to 3.5 x 4.5 cm (20KB to 50KB) online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Select cm as the unit, enter Width 3.5 and Height 4.5 with 200 or 300 DPI, set target size 20–50 KB, and download as JPG or JPEG."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the UPSC photo size in pixels and KB?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "UPSC generally requires a square photo around 350 x 350 pixels to 1000 x 1000 pixels between 20 KB and 300 KB. Always verify with the latest official exam notification."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does this tool support RRB Nursing Superintendent, NEET UG, JEE Main, SBI & EPFO?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, quick presets are included for SSC, RRB Railway, RRB Nursing Superintendent, IBPS, SBI/EPFO, UPSC, NEET UG, JEE Main, NDA/CDS, and State PSC/Police exams."
-        }
-      }
-    ]
-  }
-  </script>
-
+  <title>Quick Resizer — Exam Photo & Signature KB Tool</title>
   <style>
-    :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #161d2f;
-      --muted: #5a647a;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --border: #dce2ee;
-      --accent: #0f766e;
-      --warn-bg: #fff7ed;
-      --warn-text: #9a3412;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    header {
-      text-align: center;
-      padding: 18px 8px 10px;
-    }
-    h1 {
-      font-size: 1.45rem;
-      margin: 0 0 6px;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 0;
-    }
-    .privacy-badge {
-      display: inline-block;
-      margin-top: 8px;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .ad-slot {
-      margin: 14px auto;
-      background: #eef1f7;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #64748b;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      overflow: hidden;
-    }
-    .ad-320x50 { width: 320px; max-width: 100%; min-height: 50px; }
-    .ad-300x250 { width: 300px; max-width: 100%; min-height: 250px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .card h2 {
-      font-size: 1.05rem;
-      margin: 0 0 12px;
-    }
-    .upload-box {
-      border: 2px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 24px 14px;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .upload-box:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
-    }
-    .upload-box input { display: none; }
-    .upload-btn {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-    .mode-grid, .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .pill-btn.active {
-      background: #dbeafe;
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-    .row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input[type="number"], input[type="text"], input[type="date"], select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
-    }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-top: 1px solid #f1f5f9;
-    }
-    .toggle-row span { font-size: 0.9rem; font-weight: 600; }
-    .note-box {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      font-size: 0.82rem;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-top: 8px;
-      display: none;
-    }
-    .hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 4px 0 0;
-    }
-    .preview-wrap {
-      text-align: center;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-    #previewCanvas {
-      max-width: 100%;
-      max-height: 320px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      background: #fff;
-    }
-    .stats {
-      margin-top: 8px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .download-btn {
-      width: 100%;
-      margin-top: 12px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 13px 16px;
-      border-radius: 11px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .download-btn:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
-    .presets-table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 8px 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    th { color: var(--muted); font-weight: 700; background: #f8fafc; }
-    .apply-btn {
-      background: #eff6ff;
-      color: var(--primary-dark);
-      border: 1px solid #bfdbfe;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.78rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    details {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-    }
-    details:last-child { border-bottom: none; }
-    summary {
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    details p {
-      margin: 6px 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 16px 0 28px;
-    }
-    @media (max-width: 480px) {
-      .row-3 { grid-template-columns: repeat(2, 1fr); }
-    }
+    :root { --bg:#f4f6fb; --card:#fff; --text:#0f172a; --muted:#475569; --primary:#2563eb; --border:#cbd5e1; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.35; }
+    .wrap { max-width:680px; margin:0 auto; padding:8px 10px 20px; }
+    .hdr { display:flex; align-items:center; justify-content:space-between; gap:6px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:7px 10px; margin-bottom:6px; }
+    .hdr h1 { margin:0; font-size:15px; }
+    .badge { font-size:11px; background:var(--soft); color:#1d4ed8; padding:2px 7px; border-radius:999px; font-weight:600; }
+    .ad-box { display:flex; justify-content:center; align-items:center; margin:6px auto; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .ad-320x50 { width:320px; height:50px; }
+    .ad-300x250 { width:300px; height:250px; }
+    .ad-box iframe { width:100%; height:100%; border:0; display:block; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:9px 10px; margin-bottom:6px; }
+    .card-title { font-size:12px; font-weight:700; margin:0 0 6px; }
+    .row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-bottom:6px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+    .btn { background:var(--primary); color:#fff; border:0; border-radius:7px; padding:7px 11px; font-size:12px; font-weight:600; cursor:pointer; }
+    .btn-ghost { background:#fff; color:var(--text); border:1px solid var(--border); border-radius:7px; padding:5px 8px; font-size:11px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn-ghost.active { background:var(--soft); border-color:var(--primary); color:#1d4ed8; }
+    label { display:flex; flex-direction:column; gap:2px; font-size:11px; color:var(--muted); }
+    input { border:1px solid var(--border); border-radius:6px; padding:5px 7px; font-size:12px; color:var(--text); background:#fff; }
+    .preview { display:flex; flex-direction:column; align-items:center; gap:5px; }
+    canvas { max-width:100%; max-height:200px; border:1px dashed var(--border); border-radius:6px; background:#f8fafc; }
+    .meta { font-size:11px; color:var(--muted); text-align:center; }
+    details { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; }
+    summary { font-weight:600; cursor:pointer; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Photo Resizer &amp; Signature Resizer — Increase/Decrease KB</h1>
-      <p class="subtitle">Resize photo (20KB–50KB), signature (10KB–30KB), thumb impression, cm/px &amp; add Name/Date for Indian exam forms.</p>
-      <div class="privacy-badge">100% Browser-Based • No Image Upload • Private &amp; Fast</div>
-    </header>
-
-    <!-- ADSTERRA SLOT 320x50 -->
-    <div class="ad-slot ad-320x50">
-      <!-- Paste your Adsterra 320x50 banner script below -->
-      Sponsored
+  <div class="wrap">
+    <div class="hdr">
+      <h1>Quick Resizer</h1>
+      <span class="badge">Local Browser</span>
     </div>
 
-    <!-- Step 1: Upload -->
-    <section class="card">
-      <h2>1. Upload Photo / Signature / Document</h2>
-      <label class="upload-box" id="dropZone">
-        <input type="file" id="fileInput" accept="image/*" />
-        <div class="upload-btn">Choose Image</div>
-        <div class="hint" id="fileInfo">Supports JPG, JPEG, PNG, WEBP, BMP</div>
-      </label>
-    </section>
-
-    <!-- Step 2: Target Size & Options -->
-    <section class="card">
-      <h2>2. Target Size, Dimensions &amp; Format</h2>
-
-      <div class="mode-grid">
-        <button class="pill-btn active" data-preset="photo-20-50">Photo: 20–50 KB</button>
-        <button class="pill-btn" data-preset="photo-50-100">Photo: 50–100 KB</button>
-        <button class="pill-btn" data-preset="sig-10-30">Signature: 10–30 KB</button>
-        <button class="pill-btn" data-preset="custom">Custom Size</button>
-      </div>
-
-      <p class="hint" style="margin-bottom:10px;">Use Min/Max KB below to <strong>increase or decrease photo KB</strong> automatically.</p>
-
-      <div class="row">
-        <div>
-          <label for="minKb">Min Size (KB)</label>
-          <input type="number" id="minKb" value="20" min="1" max="5000" />
-        </div>
-        <div>
-          <label for="maxKb">Max Size (KB)</label>
-          <input type="number" id="maxKb" value="50" min="2" max="10000" />
-        </div>
-      </div>
-
-      <div class="row-3">
-        <div>
-          <label for="widthInput">Width</label>
-          <input type="number" id="widthInput" value="3.5" step="0.1" min="0.1" />
-        </div>
-        <div>
-          <label for="heightInput">Height</label>
-          <input type="number" id="heightInput" value="4.5" step="0.1" min="0.1" />
-        </div>
-        <div>
-          <label for="unitSelect">Unit</label>
-          <select id="unitSelect">
-            <option value="cm" selected>cm</option>
-            <option value="px">px</option>
-            <option value="mm">mm</option>
-            <option value="in">in</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label for="dpiInput">DPI (for cm/mm/in)</label>
-          <input type="number" id="dpiInput" value="200" min="72" max="600" />
-        </div>
-        <div>
-          <label for="formatSelect">Output Format</label>
-          <select id="formatSelect">
-            <option value="jpg" selected>JPG (.jpg) — Recommended for exact KB</option>
-            <option value="jpeg">JPEG (.jpeg) — Strict extension</option>
-            <option value="png">PNG (.png)</option>
-            <option value="webp">WEBP (.webp)</option>
-            <option value="pdf">PDF (.pdf) — Single page</option>
-            <option value="bmp">BMP (.bmp)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="note-box" id="formatNote"></div>
-
-      <div class="toggle-row">
-        <span>Keep Original Aspect Ratio (No Stretch)</span>
-        <input type="checkbox" id="keepRatio" checked />
-      </div>
-      <div class="toggle-row">
-        <span>Enhance Signature (White BG &amp; Dark Ink)</span>
-        <input type="checkbox" id="enhanceSig" />
-      </div>
-      <div class="toggle-row">
-        <span>Add Name &amp; Date on Photo (SSC / RRB)</span>
-        <input type="checkbox" id="addNameDate" />
-      </div>
-
-      <div id="nameDateFields" style="display:none; margin-top:8px;">
-        <div class="row">
-          <div>
-            <label for="candidateName">Candidate Name (optional)</label>
-            <input type="text" id="candidateName" placeholder="e.g. Rahul Kumar" />
-          </div>
-          <div>
-            <label for="photoDate">Date of Photo (DOP)</label>
-            <input type="date" id="photoDate" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Step 3: Live Preview & Download -->
-    <section class="card">
-      <h2>3. Preview &amp; Download</h2>
-      <div class="preview-wrap">
-        <canvas id="previewCanvas" width="280" height="360"></canvas>
-        <div class="stats" id="outputStats">Upload an image to see live size &amp; KB</div>
-      </div>
-      <button class="download-btn" id="downloadBtn" disabled>Download Resized File</button>
-    </section>
-
-    <!-- ADSTERRA SLOT 300x250 -->
-    <div class="ad-slot ad-300x250">
-      <!-- Paste your Adsterra 300x250 banner script below -->
-      Sponsored
+    <div class="ad-box ad-320x50">
+      <iframe id="adTop" title="Adsterra 320x50" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
-    <!-- Exam Presets -->
-    <section class="card">
-      <h2>Exam Presets (Quick Apply)</h2>
-      <div class="presets-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Exam / Document</th>
-              <th>Size</th>
-              <th>KB Range</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="presetTableBody"></tbody>
-        </table>
+    <div class="card">
+      <p class="card-title">1. Upload Photo / Signature</p>
+      <div class="row">
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <button class="btn" type="button" id="pickBtn">Choose Image</button>
+        <span id="fileName" class="meta">JPG, PNG, WEBP</span>
       </div>
-      <p class="hint" style="margin-top:8px;">Note: Exact photo/signature rules can change per notification. Always verify with the official exam notice before uploading.</p>
-    </section>
+    </div>
 
-    <!-- FAQ -->
-    <section class="card">
-      <h2>Frequently Asked Questions (FAQ)</h2>
-      <details>
-        <summary>How to increase or decrease photo KB online for government forms?</summary>
-        <p>Upload your image, set Min and Max KB (for example 20–50 KB), and the tool automatically compresses large photos or pads small files to fit inside your target range.</p>
-      </details>
-      <details>
-        <summary>Can I use both photo resizer and signature resizer here?</summary>
-        <p>Yes. Pick Photo, Signature, or Thumb Impression presets anytime. You can also turn on Enhance Signature to whiten the background and sharpen dark ink.</p>
-      </details>
-      <details>
-        <summary>How to add name and date on photo for SSC / RRB exam?</summary>
-        <p>Turn on "Add Name &amp; Date on Photo", enter your Date of Photo (DOP) and optional name, and download the finished JPG/JPEG directly.</p>
-      </details>
-      <details>
-        <summary>How to resize photo to 3.5 x 4.5 cm (20KB to 50KB) online?</summary>
-        <p>Select unit <strong>cm</strong>, enter Width 3.5 and Height 4.5 at 200 DPI, keep Min 20 KB and Max 50 KB, and download in JPG or JPEG format.</p>
-      </details>
-      <details>
-        <summary>What is the UPSC photo size in pixels and KB (350 x 350)?</summary>
-        <p>Click the UPSC preset in the table above to apply 350 × 350 px with 20–300 KB limits, then confirm against the latest UPSC notification.</p>
-      </details>
-      <details>
-        <summary>Are RRB Nursing Superintendent, NEET UG, JEE Main, SBI &amp; EPFO supported?</summary>
-        <p>Yes, quick apply presets are available for SSC, RRB Railway, RRB Nursing Superintendent, IBPS, SBI/EPFO, UPSC, NEET UG, JEE Main, NDA/CDS, State PSC/Police, and Thumb Impression.</p>
-      </details>
-    </section>
+    <div class="card">
+      <p class="card-title">2. Target KB & Stamp</p>
+      <div class="presets">
+        <button class="btn-ghost active" type="button" data-min="20" data-max="50" data-w="350" data-h="450">Photo 20–50 KB</button>
+        <button class="btn-ghost" type="button" data-min="50" data-max="100" data-w="400" data-h="500">Photo 50–100 KB</button>
+        <button class="btn-ghost" type="button" data-min="10" data-max="30" data-w="400" data-h="150">Sign 10–30 KB</button>
+        <button class="btn-ghost" type="button" data-min="15" data-max="80" data-w="350" data-h="450">Custom</button>
+      </div>
+      <div class="grid-2">
+        <label>Min KB <input id="minKb" type="number" value="20" min="1" /></label>
+        <label>Max KB <input id="maxKb" type="number" value="50" min="2" /></label>
+        <label>Width (px) <input id="widthPx" type="number" value="350" min="50" /></label>
+        <label>Height (px) <input id="heightPx" type="number" value="450" min="50" /></label>
+        <label>Name Strip <input id="stampName" type="text" placeholder="Optional" /></label>
+        <label>Date Strip <input id="stampDate" type="text" placeholder="DD-MM-YYYY" /></label>
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <button class="btn" type="button" id="processBtn">Resize & Preview</button>
+        <a id="downloadBtn" class="btn-ghost" style="display:none;" download="resized.jpg">Download JPG</a>
+      </div>
+    </div>
 
-    <footer>
-      Quick Resizer — Free client-side Photo &amp; Signature Resizer. Your files never leave your device.
-    </footer>
+    <div class="card preview">
+      <canvas id="outCanvas" width="350" height="450"></canvas>
+      <div id="infoText" class="meta">Select an image to resize.</div>
+    </div>
+
+    <div class="ad-box ad-300x250">
+      <iframe id="adBottom" title="Adsterra 300x250" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <details>
+      <summary>FAQ</summary>
+      <p style="margin:5px 0 0; color:var(--muted);">Images browser mein hi resize hoti hain; server par upload nahi hoti.</p>
+    </details>
   </div>
 
   <script>
-    const EXAMS = [
-      { name: "SSC (CGL / CHSL / MTS) — Photo", w: 3.5, h: 4.5, unit: "cm", minKb: 20, maxKb: 50, dpi: 200, sig: false },
-      { name: "SSC (CGL / CHSL / MTS) — Signature", w: 4.0, h: 2.0, unit: "cm", minKb: 10, maxKb: 20, dpi: 200, sig: true },
-      { name: "RRB / Railway — Photo", w: 35, h: 45, unit: "mm", minKb: 30, maxKb: 70, dpi: 200, sig: false },
-      { name: "RRB Nursing Superintendent — Photo", w: 3.5, h: 4.5, unit: "cm", minKb: 20, maxKb: 50, dpi: 200, sig: false },
-      { name: "RRB Nursing Superintendent — Signature", w: 4.0, h: 2.0, unit: "cm", minKb: 10, maxKb: 30, dpi: 200, sig: true },
-      { name: "IBPS / Banking — Photo", w: 4.5, h: 3.5, unit: "cm", minKb: 20, maxKb: 50, dpi: 200, sig: false },
-      { name: "SBI / EPFO — Photo", w: 200, h: 230, unit: "px", minKb: 20, maxKb: 50, dpi: 200, sig: false },
-      { name: "UPSC — Photo (Square)", w: 350, h: 350, unit: "px", minKb: 20, maxKb: 300, dpi: 200, sig: false },
-      { name: "NDA / CDS — Photo", w: 350, h: 350, unit: "px", minKb: 20, maxKb: 300, dpi: 200, sig: false },
-      { name: "NEET UG — Passport Photo", w: 3.5, h: 4.5, unit: "cm", minKb: 10, maxKb: 200, dpi: 200, sig: false },
-      { name: "JEE Main — Photo", w: 3.5, h: 4.5, unit: "cm", minKb: 10, maxKb: 200, dpi: 200, sig: false },
-      { name: "State PSC / Police — Photo", w: 3.5, h: 4.5, unit: "cm", minKb: 20, maxKb: 50, dpi: 200, sig: false },
-      { name: "Thumb Impression — Standard", w: 240, h: 240, unit: "px", minKb: 20, maxKb: 50, dpi: 200, sig: true }
-    ];
+    function mountAd(id, key, w, h, src) {
+      const f = document.getElementById(id);
+      if (!f) return;
+      f.srcdoc = `<!DOCTYPE html><html><head><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script><script data-cfasync="false" src="${src}"><\/script></body></html>`;
+    }
+    mountAd('adTop', '3e05894d6682f959d255cd87d7b906b9', 320, 50, 'https://bauval.org/22/3e05894d6682f959d255cd87d7b906b9');
+    mountAd('adBottom', '7edfd04ae06a2dd122e8b4fb16266211', 300, 250, 'https://bauval.org/22/7edfd04ae06a2dd122e8b4fb16266211');
 
-    const presetTableBody = document.getElementById("presetTableBody");
-    EXAMS.forEach((ex, i) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>${ex.name}</td>
-        <td>${ex.w} × ${ex.h} ${ex.unit}</td>
-        <td>${ex.minKb}–${ex.maxKb} KB</td>
-        <td><button class="apply-btn" data-idx="${i}">Apply</button></td>
-      `;
-      presetTableBody.appendChild(tr);
-    });
-
+    const fileInput = document.getElementById('fileInput');
+    const pickBtn = document.getElementById('pickBtn');
+    const fileName = document.getElementById('fileName');
+    const canvas = document.getElementById('outCanvas');
+    const ctx = canvas.getContext('2d');
+    const infoText = document.getElementById('infoText');
+    const downloadBtn = document.getElementById('downloadBtn');
     let loadedImg = null;
-    let finalBlob = null;
-    let finalExt = "jpg";
 
-    const fileInput = document.getElementById("fileInput");
-    const fileInfo = document.getElementById("fileInfo");
-    const minKbEl = document.getElementById("minKb");
-    const maxKbEl = document.getElementById("maxKb");
-    const widthEl = document.getElementById("widthInput");
-    const heightEl = document.getElementById("heightInput");
-    const unitEl = document.getElementById("unitSelect");
-    const dpiEl = document.getElementById("dpiInput");
-    const formatEl = document.getElementById("formatSelect");
-    const formatNote = document.getElementById("formatNote");
-    const keepRatioEl = document.getElementById("keepRatio");
-    const enhanceSigEl = document.getElementById("enhanceSig");
-    const addNameDateEl = document.getElementById("addNameDate");
-    const nameDateFields = document.getElementById("nameDateFields");
-    const candidateNameEl = document.getElementById("candidateName");
-    const photoDateEl = document.getElementById("photoDate");
-    const canvas = document.getElementById("previewCanvas");
-    const ctx = canvas.getContext("2d");
-    const statsEl = document.getElementById("outputStats");
-    const downloadBtn = document.getElementById("downloadBtn");
-
-    function toPx(val, unit, dpi) {
-      val = parseFloat(val) || 100;
-      dpi = parseFloat(dpi) || 200;
-      if (unit === "cm") return Math.round((val / 2.54) * dpi);
-      if (unit === "mm") return Math.round((val / 25.4) * dpi);
-      if (unit === "in") return Math.round(val * dpi);
-      return Math.round(val);
-    }
-
-    function updateFormatNote() {
-      const f = formatEl.value;
-      if (f === "png" || f === "bmp") {
-        formatNote.style.display = "block";
-        formatNote.textContent = `${f.toUpperCase()} is lossless/uncompressed, so file size may stay above strict KB limits. Use JPG/JPEG or WEBP for exact KB targets.`;
-      } else if (f === "pdf") {
-        formatNote.style.display = "block";
-        formatNote.textContent = "PDF exports your resized image as a single-page PDF directly in your browser.";
-      } else {
-        formatNote.style.display = "none";
-      }
-    }
-
-    function formatDateStr(val) {
-      if (!val) return "";
-      const [y, m, d] = val.split("-");
-      return `${d}-${m}-${y}`;
-    }
-
-    function encodeBMP(cnv) {
-      const w = cnv.width, h = cnv.height;
-      const imgData = cnv.getContext("2d").getImageData(0, 0, w, h).data;
-      const rowSize = Math.floor((24 * w + 31) / 32) * 4;
-      const pixelDataSize = rowSize * h;
-      const fileSize = 54 + pixelDataSize;
-      const buf = new ArrayBuffer(fileSize);
-      const dv = new DataView(buf);
-      dv.setUint8(0, 0x42); dv.setUint8(1, 0x4D);
-      dv.setUint32(2, fileSize, true);
-      dv.setUint32(10, 54, true);
-      dv.setUint32(14, 40, true);
-      dv.setInt32(18, w, true);
-      dv.setInt32(22, h, true);
-      dv.setUint16(26, 1, true);
-      dv.setUint16(28, 24, true);
-      dv.setUint32(34, pixelDataSize, true);
-      let pos = 54;
-      for (let y = h - 1; y >= 0; y--) {
-        for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          dv.setUint8(pos++, imgData[i + 2]);
-          dv.setUint8(pos++, imgData[i + 1]);
-          dv.setUint8(pos++, imgData[i]);
-        }
-        while ((pos - 54) % rowSize !== 0) dv.setUint8(pos++, 0);
-      }
-      return new Blob([buf], { type: "image/bmp" });
-    }
-
-    function encodePDFfromJpeg(jpegBytes, imgW, imgH) {
-      const pageW = imgW, pageH = imgH;
-      const enc = new TextEncoder();
-      const parts = [];
-      const offsets = [0];
-      let len = 0;
-      function push(str) {
-        const b = enc.encode(str);
-        parts.push(b); len += b.length;
-      }
-      push("%PDF-1.3\n");
-      offsets.push(len); push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-      offsets.push(len); push("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-      offsets.push(len); push(`3 0 obj\n<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 4 0 R >> >> /MediaBox [0 0 ${pageW} ${pageH}] /Contents 5 0 R >>\nendobj\n`);
-      offsets.push(len); push(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
-      parts.push(jpegBytes); len += jpegBytes.length;
-      push("\nendstream\nendobj\n");
-      const content = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
-      offsets.push(len); push(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
-      const xrefStart = len;
-      push(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
-      for (let i = 1; i < offsets.length; i++) {
-        push(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
-      }
-      push(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
-      return new Blob(parts, { type: "application/pdf" });
-    }
-
-    function canvasToBlob(cnv, mime, q) {
-      return new Promise(res => cnv.toBlob(b => res(b), mime, q));
-    }
-
-    async function renderOutput() {
-      updateFormatNote();
-      if (!loadedImg) return;
-
-      const targetW = Math.max(50, Math.min(4000, toPx(widthEl.value, unitEl.value, dpiEl.value)));
-      const targetH = Math.max(50, Math.min(4000, toPx(heightEl.value, unitEl.value, dpiEl.value)));
-      const minKb = Math.max(1, parseFloat(minKbEl.value) || 20);
-      const maxKb = Math.max(minKb + 1, parseFloat(maxKbEl.value) || 50);
-
-      canvas.width = targetW;
-      canvas.height = targetH;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, targetW, targetH);
-
-      const addND = addNameDateEl.checked;
-      const stripH = addND ? Math.max(36, Math.round(targetH * 0.16)) : 0;
-      const drawH = targetH - stripH;
-
-      if (keepRatioEl.checked) {
-        const scale = Math.min(targetW / loadedImg.width, drawH / loadedImg.height);
-        const nw = loadedImg.width * scale;
-        const nh = loadedImg.height * scale;
-        const dx = (targetW - nw) / 2;
-        const dy = (drawH - nh) / 2;
-        ctx.drawImage(loadedImg, dx, dy, nw, nh);
-      } else {
-        ctx.drawImage(loadedImg, 0, 0, targetW, drawH);
-      }
-
-      if (enhanceSigEl.checked) {
-        const imgData = ctx.getImageData(0, 0, targetW, drawH);
-        const d = imgData.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-          if (gray > 185) {
-            d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
-          } else {
-            const v = Math.max(0, gray * 0.65);
-            d[i] = v; d[i + 1] = v; d[i + 2] = v;
-          }
-        }
-        ctx.putImageData(imgData, 0, 0);
-      }
-
-      if (addND) {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, drawH, targetW, stripH);
-        ctx.strokeStyle = "#111827";
-        ctx.lineWidth = Math.max(1, Math.round(targetW * 0.004));
-        ctx.beginPath();
-        ctx.moveTo(0, drawH);
-        ctx.lineTo(targetW, drawH);
-        ctx.stroke();
-
-        const name = candidateNameEl.value.trim().toUpperCase();
-        const dateStr = formatDateStr(photoDateEl.value);
-        ctx.fillStyle = "#000000";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        const fontSize = Math.max(11, Math.round(stripH * (name && dateStr ? 0.34 : 0.44)));
-        ctx.font = `bold ${fontSize}px Arial, sans-serif`;
-
-        if (name && dateStr) {
-          ctx.fillText(name, targetW / 2, drawH + stripH * 0.32);
-          ctx.fillText(`DOP: ${dateStr}`, targetW / 2, drawH + stripH * 0.72);
-        } else if (name) {
-          ctx.fillText(name, targetW / 2, drawH + stripH * 0.52);
-        } else if (dateStr) {
-          ctx.fillText(`DOP: ${dateStr}`, targetW / 2, drawH + stripH * 0.52);
-        }
-      }
-
-      const fmt = formatEl.value;
-      finalExt = fmt;
-      let blob;
-
-      if (fmt === "bmp") {
-        blob = encodeBMP(canvas);
-      } else if (fmt === "png") {
-        blob = await canvasToBlob(canvas, "image/png", 1);
-      } else if (fmt === "pdf") {
-        const jBlob = await canvasToBlob(canvas, "image/jpeg", 0.9);
-        const bytes = new Uint8Array(await jBlob.arrayBuffer());
-        blob = encodePDFfromJpeg(bytes, targetW, targetH);
-      } else {
-        const mime = fmt === "webp" ? "image/webp" : "image/jpeg";
-        let lo = 0.05, hi = 0.98, best = null;
-        for (let i = 0; i < 8; i++) {
-          const mid = (lo + hi) / 2;
-          const b = await canvasToBlob(canvas, mime, mid);
-          const kb = b.size / 1024;
-          best = b;
-          if (kb > maxKb) hi = mid;
-          else if (kb < minKb) lo = mid;
-          else break;
-        }
-        blob = best;
-        // Pad gently if JPG/JPEG is slightly below minKb
-        if ((fmt === "jpg" || fmt === "jpeg") && blob.size < minKb * 1024) {
-          const targetBytes = Math.ceil((minKb + 1) * 1024);
-          const padLen = targetBytes - blob.size;
-          if (padLen > 0) {
-            const pad = new Uint8Array(padLen);
-            blob = new Blob([blob, pad], { type: mime });
-          }
-        }
-      }
-
-      finalBlob = blob;
-      const finalKb = (blob.size / 1024).toFixed(1);
-      statsEl.textContent = `${targetW} × ${targetH} px  •  ${finalKb} KB (${fmt.toUpperCase()})`;
-      downloadBtn.disabled = false;
-      downloadBtn.textContent = `Download File (${finalKb} KB ${fmt.toUpperCase()})`;
-    }
-
-    fileInput.addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          loadedImg = img;
-          fileInfo.textContent = `${file.name} (${Math.round(file.size / 1024)} KB • ${img.width}×${img.height})`;
-          renderOutput();
-        };
-        img.src = ev.target.result;
+    pickBtn.onclick = () => fileInput.click();
+    document.querySelectorAll('.presets button').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('.presets button').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        minKb.value = b.dataset.min; maxKb.value = b.dataset.max;
+        widthPx.value = b.dataset.w; heightPx.value = b.dataset.h;
       };
-      reader.readAsDataURL(file);
     });
+    fileInput.onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      fileName.textContent = f.name;
+      const r = new FileReader();
+      r.onload = () => { const img = new Image(); img.onload = () => { loadedImg = img; renderResized(); }; img.src = r.result; };
+      r.readAsDataURL(f);
+    };
+    processBtn.onclick = renderResized;
 
-    document.querySelectorAll("[data-preset]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const p = btn.dataset.preset;
-        if (p === "photo-20-50") { minKbEl.value = 20; maxKbEl.value = 50; enhanceSigEl.checked = false; }
-        else if (p === "photo-50-100") { minKbEl.value = 50; maxKbEl.value = 100; enhanceSigEl.checked = false; }
-        else if (p === "sig-10-30") { minKbEl.value = 10; maxKbEl.value = 30; enhanceSigEl.checked = true; }
-        renderOutput();
-      });
-    });
-
-    presetTableBody.addEventListener("click", e => {
-      const btn = e.target.closest(".apply-btn");
-      if (!btn) return;
-      const ex = EXAMS[btn.dataset.idx];
-      widthEl.value = ex.w;
-      heightEl.value = ex.h;
-      unitEl.value = ex.unit;
-      dpiEl.value = ex.dpi;
-      minKbEl.value = ex.minKb;
-      maxKbEl.value = ex.maxKb;
-      enhanceSigEl.checked = ex.sig;
-      window.scrollTo({ top: 180, behavior: "smooth" });
-      renderOutput();
-    });
-
-    addNameDateEl.addEventListener("change", () => {
-      nameDateFields.style.display = addNameDateEl.checked ? "block" : "none";
-      renderOutput();
-    });
-
-    [minKbEl, maxKbEl, widthEl, heightEl, unitEl, dpiEl, formatEl, keepRatioEl, enhanceSigEl, candidateNameEl, photoDateEl].forEach(el => {
-      el.addEventListener("input", renderOutput);
-      el.addEventListener("change", renderOutput);
-    });
-
-    downloadBtn.addEventListener("click", () => {
-      if (!finalBlob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(finalBlob);
-      a.download = `resized-image.${finalExt}`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    });
+    function renderResized() {
+      if (!loadedImg) { infoText.textContent = 'Pehle image choose karein.'; return; }
+      const w = Math.max(50, +widthPx.value || 350);
+      const h = Math.max(50, +heightPx.value || 450);
+      const minK = Math.max(1, +minKb.value || 20);
+      const maxK = Math.max(minK + 1, +maxKb.value || 50);
+      canvas.width = w; canvas.height = h;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+      const s = Math.min(w / loadedImg.width, h / loadedImg.height);
+      const dw = loadedImg.width * s, dh = loadedImg.height * s;
+      ctx.drawImage(loadedImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      const label = [stampName.value.trim(), stampDate.value.trim()].filter(Boolean).join(' • ');
+      if (label) {
+        const barH = Math.max(20, Math.round(h * 0.08));
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, h - barH, w, barH);
+        ctx.fillStyle = '#0f172a'; ctx.font = `bold ${Math.max(10, Math.round(barH * 0.55))}px sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, w / 2, h - barH / 2);
+      }
+      let low = 0.15, high = 0.96, bestUrl = '', bestKb = 0;
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const url = canvas.toDataURL('image/jpeg', mid);
+        const kb = Math.round((url.length * 3) / 4 / 1024);
+        bestUrl = url; bestKb = kb;
+        if (kb > maxK) high = mid; else low = mid;
+      }
+      downloadBtn.href = bestUrl;
+      downloadBtn.style.display = 'inline-block';
+      infoText.textContent = `Size: ~${bestKb} KB (${w}×${h}px) ${bestKb >= minK && bestKb <= maxK ? '• Target range me' : '• Kareeb'}`;
+    }
   </script>
 </body>
 </html>
