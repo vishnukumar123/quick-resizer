@@ -3,161 +3,598 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Resizer — Exam Photo & Signature KB Tool</title>
+  <title>Quick Resizer — Photo & Signature KB Tool</title>
   <style>
-    :root { --bg:#f4f6fb; --card:#fff; --text:#0f172a; --muted:#475569; --primary:#2563eb; --border:#cbd5e1; --soft:#eff6ff; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.35; }
-    .wrap { max-width:680px; margin:0 auto; padding:8px 10px 20px; }
-    .hdr { display:flex; align-items:center; justify-content:space-between; gap:6px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:7px 10px; margin-bottom:6px; }
-    .hdr h1 { margin:0; font-size:15px; }
-    .badge { font-size:11px; background:var(--soft); color:#1d4ed8; padding:2px 7px; border-radius:999px; font-weight:600; }
-    .ad-box { display:flex; justify-content:center; align-items:center; margin:6px auto; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
-    .ad-320x50 { width:320px; height:50px; }
-    .ad-300x250 { width:300px; height:250px; }
-    .ad-box iframe { width:100%; height:100%; border:0; display:block; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:9px 10px; margin-bottom:6px; }
-    .card-title { font-size:12px; font-weight:700; margin:0 0 6px; }
-    .row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-bottom:6px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
-    .btn { background:var(--primary); color:#fff; border:0; border-radius:7px; padding:7px 11px; font-size:12px; font-weight:600; cursor:pointer; }
-    .btn-ghost { background:#fff; color:var(--text); border:1px solid var(--border); border-radius:7px; padding:5px 8px; font-size:11px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .btn-ghost.active { background:var(--soft); border-color:var(--primary); color:#1d4ed8; }
-    label { display:flex; flex-direction:column; gap:2px; font-size:11px; color:var(--muted); }
-    input { border:1px solid var(--border); border-radius:6px; padding:5px 7px; font-size:12px; color:var(--text); background:#fff; }
-    .preview { display:flex; flex-direction:column; align-items:center; gap:5px; }
-    canvas { max-width:100%; max-height:200px; border:1px dashed var(--border); border-radius:6px; background:#f8fafc; }
-    .meta { font-size:11px; color:var(--muted); text-align:center; }
-    details { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:11px; }
-    summary { font-weight:600; cursor:pointer; }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --border: #cbd5e1;
+      --soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px 12px 28px;
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .hdr h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11px;
+      background: var(--soft);
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ad-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .ad-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .ad-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .ad-320x50 { width: 320px; height: 50px; }
+    .ad-300x250 { width: 300px; height: 250px; }
+    .ad-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row-left {
+      justify-content: flex-start;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-sec {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .privacy-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 4px 0 8px;
+      cursor: pointer;
+    }
+    .preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 240px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    table.preset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.preset-table th,
+    table.preset-table td {
+      text-align: left;
+      padding: 7px 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    table.preset-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .mini-btn {
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .faq-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .faq-list li { margin-bottom: 6px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hdr">
-      <h1>Quick Resizer</h1>
+      <h1>Quick Resizer — Photo &amp; Sign</h1>
       <span class="badge">Local Browser</span>
     </div>
 
-    <div class="ad-box ad-320x50">
-      <iframe id="adTop" title="Adsterra 320x50" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-
-    <div class="card">
-      <p class="card-title">1. Upload Photo / Signature</p>
-      <div class="row">
-        <input id="fileInput" type="file" accept="image/*" hidden />
-        <button class="btn" type="button" id="pickBtn">Choose Image</button>
-        <span id="fileName" class="meta">JPG, PNG, WEBP</span>
+    <div class="ad-wrap">
+      <div class="ad-label">Sponsored</div>
+      <div class="ad-box ad-320x50" data-slot="320x50">
+        <iframe id="adTop" title="Adsterra 320x50" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
 
     <div class="card">
-      <p class="card-title">2. Target KB & Stamp</p>
+      <div class="upload-box">
+        <input id="galleryInput" type="file" accept="image/*" class="sr-only" />
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" class="sr-only" />
+        <div class="row">
+          <button class="btn" type="button" id="galleryBtn">Choose Image</button>
+          <button class="btn-sec" type="button" id="cameraBtn">Camera</button>
+          <button class="btn-sec" type="button" id="resetBtn">Reset</button>
+        </div>
+        <div id="fileName" class="meta" style="margin-top: 8px;">JPG, PNG, WEBP supported</div>
+        <p class="privacy-note">Privacy: Everything runs inside your browser. Your image is never uploaded to any server.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Target Size &amp; Options</p>
       <div class="presets">
-        <button class="btn-ghost active" type="button" data-min="20" data-max="50" data-w="350" data-h="450">Photo 20–50 KB</button>
-        <button class="btn-ghost" type="button" data-min="50" data-max="100" data-w="400" data-h="500">Photo 50–100 KB</button>
-        <button class="btn-ghost" type="button" data-min="10" data-max="30" data-w="400" data-h="150">Sign 10–30 KB</button>
-        <button class="btn-ghost" type="button" data-min="15" data-max="80" data-w="350" data-h="450">Custom</button>
+        <button class="preset-btn active" type="button" data-min="20" data-max="50" data-w="350" data-h="450" data-unit="px">Photo: 20–50 KB</button>
+        <button class="preset-btn" type="button" data-min="50" data-max="100" data-w="400" data-h="500" data-unit="px">Photo: 50–100 KB</button>
+        <button class="preset-btn" type="button" data-min="10" data-max="30" data-w="400" data-h="150" data-unit="px">Signature: 10–30 KB</button>
+        <button class="preset-btn" type="button" data-min="20" data-max="50" data-w="3.5" data-h="4.5" data-unit="cm">Custom Size</button>
       </div>
+
       <div class="grid-2">
-        <label>Min KB <input id="minKb" type="number" value="20" min="1" /></label>
-        <label>Max KB <input id="maxKb" type="number" value="50" min="2" /></label>
-        <label>Width (px) <input id="widthPx" type="number" value="350" min="50" /></label>
-        <label>Height (px) <input id="heightPx" type="number" value="450" min="50" /></label>
-        <label>Name Strip <input id="stampName" type="text" placeholder="Optional" /></label>
-        <label>Date Strip <input id="stampDate" type="text" placeholder="DD-MM-YYYY" /></label>
+        <label class="field">Min KB <input id="minKb" type="number" value="20" min="1" /></label>
+        <label class="field">Max KB <input id="maxKb" type="number" value="50" min="2" /></label>
+        <label class="field" id="widthLabel">Width (px) <input id="widthVal" type="number" value="350" min="1" step="0.1" /></label>
+        <label class="field" id="heightLabel">Height (px) <input id="heightVal" type="number" value="450" min="1" step="0.1" /></label>
+        <label class="field">Unit
+          <select id="dimUnit">
+            <option value="px" selected>Pixels (px)</option>
+            <option value="cm">Centimeters (cm)</option>
+            <option value="mm">Millimeters (mm)</option>
+          </select>
+        </label>
+        <label class="field">DPI <input id="dpiVal" type="number" value="200" min="72" max="600" /></label>
       </div>
-      <div class="row" style="margin-top:6px;">
-        <button class="btn" type="button" id="processBtn">Resize & Preview</button>
-        <a id="downloadBtn" class="btn-ghost" style="display:none;" download="resized.jpg">Download JPG</a>
+
+      <label class="field" style="margin-bottom: 8px;">Output Format
+        <select id="outFormat">
+          <option value="image/jpeg" selected>JPG / JPEG (Recommended for exact KB)</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WEBP</option>
+        </select>
+      </label>
+
+      <label class="check-row">
+        <input id="whiteBg" type="checkbox" checked />
+        Pure White Background
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Name &amp; DOB Strip (Optional)</p>
+      <label class="check-row">
+        <input id="showStrip" type="checkbox" />
+        Add Name &amp; Date Strip on Photo
+      </label>
+      <div class="grid-2">
+        <label class="field">Full Name <input id="stampName" type="text" placeholder="e.g. VISHNU KUMAR" /></label>
+        <label class="field">Date / DOB <input id="stampDate" type="text" placeholder="DD-MM-YYYY" /></label>
+      </div>
+      <div class="row row-left" style="margin-top: 6px;">
+        <button class="btn" type="button" id="processBtn">Resize &amp; Preview</button>
+        <a id="downloadBtn" class="btn-sec" style="display: none;" download="resized.jpg">Download JPG</a>
       </div>
     </div>
 
-    <div class="card preview">
+    <div class="card preview-box">
+      <p class="card-title" style="width: 100%; margin-bottom: 4px;">Live Preview</p>
       <canvas id="outCanvas" width="350" height="450"></canvas>
-      <div id="infoText" class="meta">Select an image to resize.</div>
+      <div id="infoText" class="meta">Select a photo or signature to preview it here.</div>
     </div>
 
-    <div class="ad-box ad-300x250">
-      <iframe id="adBottom" title="Adsterra 300x250" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="ad-wrap">
+      <div class="ad-label">Sponsored</div>
+      <div class="ad-box ad-300x250" data-slot="300x250">
+        <iframe id="adBottom" title="Adsterra 300x250" scrolling="no" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
     </div>
 
-    <details>
-      <summary>FAQ</summary>
-      <p style="margin:5px 0 0; color:var(--muted);">Images browser mein hi resize hoti hain; server par upload nahi hoti.</p>
-    </details>
+    <div class="card">
+      <p class="card-title">Exam Presets (Quick Apply)</p>
+      <table class="preset-table">
+        <thead>
+          <tr>
+            <th>Exam</th>
+            <th>Photo / Thumb</th>
+            <th>Signature</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SSC CGL / CHSL</strong></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="20" data-max="50" data-w="3.5" data-h="4.5" data-unit="cm">20–50 KB</button></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="10" data-max="20" data-w="4" data-h="2" data-unit="cm">10–20 KB</button></td>
+          </tr>
+          <tr>
+            <td><strong>RRB / Railway</strong></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="30" data-max="70" data-w="3.5" data-h="4.5" data-unit="cm">30–70 KB</button></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="30" data-max="70" data-w="5" data-h="2" data-unit="cm">30–70 KB</button></td>
+          </tr>
+          <tr>
+            <td><strong>IBPS / Banking</strong></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="20" data-max="50" data-w="200" data-h="230" data-unit="px">20–50 KB</button></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="10" data-max="20" data-w="140" data-h="60" data-unit="px">10–20 KB</button></td>
+          </tr>
+          <tr>
+            <td><strong>UPSC</strong></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="20" data-max="300" data-w="350" data-h="350" data-unit="px">20–300 KB</button></td>
+            <td><button class="mini-btn quick-preset" type="button" data-min="20" data-max="300" data-w="350" data-h="350" data-unit="px">20–300 KB</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <p class="card-title">FAQ</p>
+      <ul class="faq-list">
+        <li><strong>How to resize a photo or signature:</strong> Upload an image or use Camera, choose a preset or enter custom KB/dimensions, select your format, and tap Resize &amp; Preview to download.</li>
+        <li><strong>Privacy &amp; security:</strong> All processing happens locally inside your browser; your photos and signatures are never uploaded to any server.</li>
+        <li><strong>Output format &amp; KB range:</strong> JPG / JPEG is recommended for hitting exact KB limits. PNG is lossless, so its size depends mainly on pixel dimensions.</li>
+        <li><strong>Name &amp; DOB strip:</strong> Tick the strip option to stamp your name and date at the bottom of your photo, or untick it to remove the strip instantly.</li>
+      </ul>
+    </div>
   </div>
 
   <script>
     function mountAd(id, key, w, h, src) {
       const f = document.getElementById(id);
-      if (!f) return;
+      if (!f || location.protocol === 'about:' || location.protocol === 'blob:') return;
       f.srcdoc = `<!DOCTYPE html><html><head><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script><script data-cfasync="false" src="${src}"><\/script></body></html>`;
     }
     mountAd('adTop', '3e05894d6682f959d255cd87d7b906b9', 320, 50, 'https://bauval.org/22/3e05894d6682f959d255cd87d7b906b9');
     mountAd('adBottom', '7edfd04ae06a2dd122e8b4fb16266211', 300, 250, 'https://bauval.org/22/7edfd04ae06a2dd122e8b4fb16266211');
 
-    const fileInput = document.getElementById('fileInput');
-    const pickBtn = document.getElementById('pickBtn');
+    const galleryInput = document.getElementById('galleryInput');
+    const cameraInput = document.getElementById('cameraInput');
+    const galleryBtn = document.getElementById('galleryBtn');
+    const cameraBtn = document.getElementById('cameraBtn');
+    const resetBtn = document.getElementById('resetBtn');
     const fileName = document.getElementById('fileName');
+    const minKb = document.getElementById('minKb');
+    const maxKb = document.getElementById('maxKb');
+    const widthVal = document.getElementById('widthVal');
+    const heightVal = document.getElementById('heightVal');
+    const widthLabel = document.getElementById('widthLabel');
+    const heightLabel = document.getElementById('heightLabel');
+    const dimUnit = document.getElementById('dimUnit');
+    const dpiVal = document.getElementById('dpiVal');
+    const outFormat = document.getElementById('outFormat');
+    const whiteBg = document.getElementById('whiteBg');
+    const showStrip = document.getElementById('showStrip');
+    const stampName = document.getElementById('stampName');
+    const stampDate = document.getElementById('stampDate');
+    const processBtn = document.getElementById('processBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
     const canvas = document.getElementById('outCanvas');
     const ctx = canvas.getContext('2d');
     const infoText = document.getElementById('infoText');
-    const downloadBtn = document.getElementById('downloadBtn');
     let loadedImg = null;
+    let baseName = 'resized';
 
-    pickBtn.onclick = () => fileInput.click();
-    document.querySelectorAll('.presets button').forEach((b) => {
-      b.onclick = () => {
-        document.querySelectorAll('.presets button').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        minKb.value = b.dataset.min; maxKb.value = b.dataset.max;
-        widthPx.value = b.dataset.w; heightPx.value = b.dataset.h;
+    function updateUnitLabels() {
+      const u = dimUnit.value;
+      widthLabel.firstChild.textContent = `Width (${u}) `;
+      heightLabel.firstChild.textContent = `Height (${u}) `;
+    }
+
+    function getExt(mime) {
+      if (mime === 'image/png') return 'png';
+      if (mime === 'image/webp') return 'webp';
+      return 'jpg';
+    }
+
+    function getTargetPixels() {
+      const u = dimUnit.value;
+      const dpi = Math.max(72, Math.min(600, Number(dpiVal.value) || 200));
+      const rw = Math.max(0.5, Number(widthVal.value) || 350);
+      const rh = Math.max(0.5, Number(heightVal.value) || 450);
+      if (u === 'cm') return { w: Math.max(50, Math.round((rw / 2.54) * dpi)), h: Math.max(50, Math.round((rh / 2.54) * dpi)) };
+      if (u === 'mm') return { w: Math.max(50, Math.round((rw / 25.4) * dpi)), h: Math.max(50, Math.round((rh / 25.4) * dpi)) };
+      return { w: Math.max(50, Math.round(rw)), h: Math.max(50, Math.round(rh)) };
+    }
+
+    function applyPreset(el) {
+      minKb.value = el.dataset.min;
+      maxKb.value = el.dataset.max;
+      dimUnit.value = el.dataset.unit || 'px';
+      widthVal.value = el.dataset.w;
+      heightVal.value = el.dataset.h;
+      updateUnitLabels();
+      if (loadedImg) renderResized();
+    }
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.preset-btn').forEach((x) => x.classList.remove('active'));
+        btn.classList.add('active');
+        applyPreset(btn);
       };
     });
-    fileInput.onchange = (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      fileName.textContent = f.name;
-      const r = new FileReader();
-      r.onload = () => { const img = new Image(); img.onload = () => { loadedImg = img; renderResized(); }; img.src = r.result; };
-      r.readAsDataURL(f);
-    };
+
+    document.querySelectorAll('.quick-preset').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.preset-btn').forEach((x) => x.classList.remove('active'));
+        applyPreset(btn);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    galleryBtn.onclick = () => galleryInput.click();
+    cameraBtn.onclick = () => cameraInput.click();
+    dimUnit.onchange = () => { updateUnitLabels(); if (loadedImg) renderResized(); };
+    dpiVal.onchange = () => { if (loadedImg) renderResized(); };
+    outFormat.onchange = () => { if (loadedImg) renderResized(); };
+    whiteBg.onchange = () => { if (loadedImg) renderResized(); };
+    showStrip.onchange = () => { if (loadedImg) renderResized(); };
+    stampName.oninput = () => { if (loadedImg) renderResized(); };
+    stampDate.oninput = () => { if (loadedImg) renderResized(); };
     processBtn.onclick = renderResized;
 
+    resetBtn.onclick = () => {
+      loadedImg = null;
+      baseName = 'resized';
+      galleryInput.value = '';
+      cameraInput.value = '';
+      fileName.textContent = 'JPG, PNG, WEBP supported';
+      stampName.value = '';
+      stampDate.value = '';
+      showStrip.checked = false;
+      whiteBg.checked = true;
+      canvas.width = 350;
+      canvas.height = 450;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      downloadBtn.style.display = 'none';
+      infoText.textContent = 'Select a photo or signature to preview it here.';
+    };
+
+    function onFileSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      fileName.textContent = file.name;
+      baseName = (file.name.replace(/\.[^.]+$/, '') || 'resized') + '-resized';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => { loadedImg = img; renderResized(); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    galleryInput.onchange = onFileSelected;
+    cameraInput.onchange = onFileSelected;
+
     function renderResized() {
-      if (!loadedImg) { infoText.textContent = 'Pehle image choose karein.'; return; }
-      const w = Math.max(50, +widthPx.value || 350);
-      const h = Math.max(50, +heightPx.value || 450);
-      const minK = Math.max(1, +minKb.value || 20);
-      const maxK = Math.max(minK + 1, +maxKb.value || 50);
-      canvas.width = w; canvas.height = h;
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
-      const s = Math.min(w / loadedImg.width, h / loadedImg.height);
-      const dw = loadedImg.width * s, dh = loadedImg.height * s;
+      if (!loadedImg) {
+        infoText.textContent = 'Select a photo or use Camera first.';
+        return;
+      }
+      const { w, h } = getTargetPixels();
+      const minK = Math.max(1, Number(minKb.value) || 20);
+      const maxK = Math.max(minK + 1, Number(maxKb.value) || 50);
+      const mime = outFormat.value;
+      const ext = getExt(mime);
+
+      canvas.width = w;
+      canvas.height = h;
+      if (whiteBg.checked || mime === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+
+      const scale = Math.min(w / loadedImg.width, h / loadedImg.height);
+      const dw = loadedImg.width * scale;
+      const dh = loadedImg.height * scale;
       ctx.drawImage(loadedImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
-      const label = [stampName.value.trim(), stampDate.value.trim()].filter(Boolean).join(' • ');
+
+      const label = showStrip.checked
+        ? [stampName.value.trim(), stampDate.value.trim()].filter(Boolean).join(' • ')
+        : '';
       if (label) {
-        const barH = Math.max(20, Math.round(h * 0.08));
-        ctx.fillStyle = '#fff'; ctx.fillRect(0, h - barH, w, barH);
-        ctx.fillStyle = '#0f172a'; ctx.font = `bold ${Math.max(10, Math.round(barH * 0.55))}px sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const barH = Math.max(22, Math.round(h * 0.08));
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, h - barH, w, barH);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${Math.max(11, Math.round(barH * 0.55))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(label, w / 2, h - barH / 2);
       }
-      let low = 0.15, high = 0.96, bestUrl = '', bestKb = 0;
-      for (let i = 0; i < 8; i++) {
-        const mid = (low + high) / 2;
-        const url = canvas.toDataURL('image/jpeg', mid);
-        const kb = Math.round((url.length * 3) / 4 / 1024);
-        bestUrl = url; bestKb = kb;
-        if (kb > maxK) high = mid; else low = mid;
+
+      let bestUrl = '', bestKb = 0;
+      if (mime === 'image/png') {
+        bestUrl = canvas.toDataURL('image/png');
+        bestKb = Math.round((bestUrl.length * 3) / 4 / 1024);
+      } else {
+        let low = 0.15, high = 0.96;
+        for (let i = 0; i < 8; i++) {
+          const mid = (low + high) / 2;
+          const url = canvas.toDataURL(mime, mid);
+          const kb = Math.round((url.length * 3) / 4 / 1024);
+          bestUrl = url;
+          bestKb = kb;
+          if (kb > maxK) high = mid;
+          else low = mid;
+        }
       }
+
       downloadBtn.href = bestUrl;
+      downloadBtn.download = `${baseName}.${ext}`;
+      downloadBtn.textContent = `Download ${ext.toUpperCase()}`;
       downloadBtn.style.display = 'inline-block';
-      infoText.textContent = `Size: ~${bestKb} KB (${w}×${h}px) ${bestKb >= minK && bestKb <= maxK ? '• Target range me' : '• Kareeb'}`;
+      const status = mime === 'image/png'
+        ? 'PNG (lossless)'
+        : (bestKb >= minK && bestKb <= maxK ? 'In target range' : 'Closest fit');
+      infoText.textContent = `Size: ~${bestKb} KB • ${w}×${h}px • ${ext.toUpperCase()} • ${status}`;
     }
+
+    updateUnitLabels();
   </script>
 </body>
 </html>
